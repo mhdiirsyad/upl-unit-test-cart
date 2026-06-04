@@ -20,4 +20,18 @@ class Cart extends Model
     {
         return $this->hasMany(CartItem::class);
     }
+
+    public function getGrandTotal(): int
+    {
+        $total = 0;
+        foreach ($this->items as $item) {
+            $total += $item->product->price * $item->qty;
+        }
+        return $total;
+    }
+
+    public function getTotalItemCount(): int
+    {
+        return $this->items->sum('qty');
+    }
 }
